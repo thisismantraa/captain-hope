@@ -1,0 +1,13 @@
+# never commit a ROM
+*.rom
+*.bin
+*.gen
+*.smd
+*America*.md
+jeu.md
+fond.*
+*.sav
+*.ini
+*.zip
+build/
+__pycache__/

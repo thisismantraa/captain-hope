@@ -1,0 +1,19 @@
+CAPTAIN HOPE 1.4
+
+Lancer CaptainHope.exe, puis choisir AJOUTER MA ROM (ou glisser la ROM sur la fenetre).
+Aucune ROM n'est fournie. Il faut la votre : Captain America and the Avengers (Europe), Mega Drive, 1024 Ko.
+Windows peut afficher "Windows a protege votre ordinateur", car le programme n'est pas signe :
+Informations complementaires > Executer quand meme.
+
+TOUCHES (modifiables dans COMMANDES)
+Joueur 1 : fleches, Q attaque, S saut, D tir, Entree = Start   (clavier AZERTY)
+Joueur 2 : I J K L pour bouger, G attaque, H saut, N tir, Retour arriere = Start
+Manettes : la 1re est le joueur 1, la 2e le joueur 2. X attaque, A saut, B ou Y tir, Start.
+Le tir est le raccourci de saut + attaque ensemble.
+
+IMAGE DE FOND DU LANCEUR
+Mettre une image fond.jpg (ou .png, .bmp) a cote de CaptainHope.exe, ou la glisser sur le menu.
+Elle est recadree en 16/9 et apparait dans les cases du menu. Supprimer le fichier fond pour revoir le decor d'origine.
+
+Maintenir F ou la gachette droite : accelerer     Maintenir R ou la gachette gauche : reculer
+Echap ou Select : menu / pause     F8 : sauvegarder     F9 : charger     Alt+Entree : plein ecran

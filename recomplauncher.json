@@ -1,0 +1,452 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Captain Hope",
+  "repo": "thisismantraa/captain-hope",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Your Captain America and the Avengers (Europe) Mega Drive ROM",
+      "help": "Only the Europe version works. It is 1 MB.",
+      "formats": [
+        {
+          "type": "file",
+          "extensions": [
+            "md",
+            "bin",
+            "gen",
+            "smd"
+          ]
+        }
+      ],
+      "dumps": [
+        {
+          "name": "Europe",
+          "size": 1048576,
+          "crc32": "43225612"
+        }
+      ]
+    }
+  ],
+  "start": {
+    "program": [
+      "CaptainHope.exe"
+    ],
+    "args": [
+      "--rom={input:game}",
+      "--data={data}"
+    ]
+  },
+  "config": [
+    {
+      "id": "main",
+      "format": "ini",
+      "file": [
+        {
+          "path": "{data}/captain_hope.ini"
+        }
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "id": "aspect",
+      "label": "Aspect ratio",
+      "group": "Display",
+      "help": "16:9 stretches the picture.",
+      "choices": [
+        {
+          "label": "Original (4:3)",
+          "set": {
+            "format": "0"
+          }
+        },
+        {
+          "label": "16:9 (stretched)",
+          "set": {
+            "format": "1"
+          }
+        }
+      ],
+      "defaults": {
+        "format": "0"
+      }
+    },
+    {
+      "id": "resolution",
+      "label": "Resolution",
+      "group": "Display",
+      "help": "More resolutions are in the game's own menu, under Display.",
+      "choices": [
+        {
+          "label": "Same as the screen",
+          "set": {
+            "resolution": "0"
+          }
+        },
+        {
+          "label": "720p",
+          "set": {
+            "resolution": "1"
+          }
+        },
+        {
+          "label": "4K",
+          "set": {
+            "resolution": "5"
+          }
+        }
+      ],
+      "defaults": {
+        "resolution": "0"
+      }
+    },
+    {
+      "id": "screen",
+      "label": "Screen mode",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "Window",
+          "set": {
+            "affichage": "0"
+          }
+        },
+        {
+          "label": "Full screen",
+          "set": {
+            "affichage": "1"
+          }
+        },
+        {
+          "label": "Borderless full screen",
+          "set": {
+            "affichage": "2"
+          }
+        }
+      ],
+      "defaults": {
+        "affichage": "2"
+      }
+    },
+    {
+      "id": "fps",
+      "label": "Frame rate",
+      "group": "Display",
+      "help": "The game's speed stays the same.",
+      "choices": [
+        {
+          "label": "Original (59.92)",
+          "set": {
+            "images": "0"
+          }
+        },
+        {
+          "label": "30 FPS",
+          "set": {
+            "images": "1"
+          }
+        },
+        {
+          "label": "60 FPS",
+          "set": {
+            "images": "2"
+          }
+        }
+      ],
+      "defaults": {
+        "images": "0"
+      }
+    },
+    {
+      "id": "pixels",
+      "label": "Pixels",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "Original",
+          "set": {
+            "pixels": "0"
+          }
+        },
+        {
+          "label": "Sharp redrawn (xBRZ)",
+          "set": {
+            "pixels": "1"
+          }
+        }
+      ],
+      "defaults": {
+        "pixels": "1"
+      }
+    },
+    {
+      "id": "fps-counter",
+      "label": "FPS counter",
+      "group": "Display",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "compteur_fps": "0"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "compteur_fps": "1"
+          }
+        }
+      ],
+      "defaults": {
+        "compteur_fps": "0"
+      }
+    },
+    {
+      "id": "volume",
+      "label": "Volume",
+      "group": "Sound and language",
+      "slider": {
+        "key": "volume",
+        "min": 0,
+        "max": 100,
+        "step": 10,
+        "format": "%g"
+      },
+      "defaults": {
+        "volume": "80"
+      }
+    },
+    {
+      "id": "menu-music",
+      "label": "Menu music",
+      "group": "Sound and language",
+      "help": "The first level's music in the menu. 0 turns it off.",
+      "slider": {
+        "key": "musique_lanceur",
+        "min": 0,
+        "max": 100,
+        "step": 5,
+        "format": "%g"
+      },
+      "defaults": {
+        "musique_lanceur": "25"
+      }
+    },
+    {
+      "id": "language",
+      "label": "Language",
+      "group": "Sound and language",
+      "help": "Menu texts only: the game stays in English.",
+      "choices": [
+        {
+          "label": "Français",
+          "set": {
+            "francais": "1"
+          }
+        },
+        {
+          "label": "English",
+          "set": {
+            "francais": "0"
+          }
+        }
+      ],
+      "defaults": {
+        "francais": "1"
+      }
+    },
+    {
+      "id": "speed",
+      "label": "Speed",
+      "group": "Display",
+      "help": "50 Hz is slower, like a European console.",
+      "choices": [
+        {
+          "label": "60 Hz",
+          "set": {
+            "vitesse_50hz": "0"
+          }
+        },
+        {
+          "label": "50 Hz",
+          "set": {
+            "vitesse_50hz": "1"
+          }
+        }
+      ],
+      "defaults": {
+        "vitesse_50hz": "0"
+      }
+    },
+    {
+      "id": "fast",
+      "label": "Fast forward",
+      "group": "Display",
+      "help": "Hold F to speed up, R to rewind.",
+      "choices": [
+        {
+          "label": "x2",
+          "set": {
+            "acceleration": "0"
+          }
+        },
+        {
+          "label": "x4",
+          "set": {
+            "acceleration": "1"
+          }
+        },
+        {
+          "label": "x8",
+          "set": {
+            "acceleration": "2"
+          }
+        }
+      ],
+      "defaults": {
+        "acceleration": "1"
+      }
+    },
+    {
+      "id": "god",
+      "label": "God mode",
+      "group": "Cheats",
+      "help": "For both players.",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "god_mode": "0"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "god_mode": "1"
+          }
+        }
+      ],
+      "defaults": {
+        "god_mode": "0"
+      }
+    },
+    {
+      "id": "credits",
+      "label": "Infinite credits",
+      "group": "Cheats",
+      "help": "For both players.",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "credits_infinis": "0"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "credits_infinis": "1"
+          }
+        }
+      ],
+      "defaults": {
+        "credits_infinis": "0"
+      }
+    },
+    {
+      "id": "level",
+      "label": "Starting level",
+      "group": "Cheats",
+      "help": "Used by the next new game.",
+      "choices": [
+        {
+          "label": "Normal",
+          "set": {
+            "niveau": "0"
+          }
+        },
+        {
+          "label": "Level 1",
+          "set": {
+            "niveau": "1"
+          }
+        },
+        {
+          "label": "Level 2",
+          "set": {
+            "niveau": "2"
+          }
+        },
+        {
+          "label": "Level 3",
+          "set": {
+            "niveau": "3"
+          }
+        },
+        {
+          "label": "Level 4",
+          "set": {
+            "niveau": "4"
+          }
+        },
+        {
+          "label": "Level 5",
+          "set": {
+            "niveau": "5"
+          }
+        }
+      ],
+      "defaults": {
+        "niveau": "0"
+      }
+    },
+    {
+      "id": "ko",
+      "label": "One-hit kills",
+      "group": "Cheats",
+      "choices": [
+        {
+          "label": "Off",
+          "set": {
+            "coups_fatals": "0"
+          }
+        },
+        {
+          "label": "On",
+          "set": {
+            "coups_fatals": "1"
+          }
+        }
+      ],
+      "defaults": {
+        "coups_fatals": "0"
+      },
+      "help": "Bosses too."
+    }
+  ],
+  "saves": [
+    "{data}/captain_hope.sav",
+    "{data}/captain_hope.ini"
+  ],
+  "folders": {
+    "data": [
+      {
+        "path": "{data}"
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "data",
+      "label": "Open Save Folder",
+      "help": "The F8 save and the settings.",
+      "open": "data"
+    }
+  ],
+  "system": {
+    "windows": {
+      "version": "10"
+    }
+  }
+}
